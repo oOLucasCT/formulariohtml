@@ -1,0 +1,46 @@
+body{
+    background-color: black;
+   background-image: url(foto1.webp);
+   background-size: cover;
+   background-repeat: no-repeat;
+   font-size: 20px;
+}
+
+.caixa{
+    text-align: center;
+    background-color:rgba(229, 229, 229, 0.6);
+    border-radius: 5px;
+    padding: 10px 0 ;
+    margin-left: 300px;
+    width: 600px;
+    margin-top: 200px;
+
+    outline: white solid 2px;
+    
+
+    transform:  translate(-400px);
+    animation: slideIn 3s forwards;
+}
+
+@keyframes slideIn{  
+    to{ transform: translateX(0);}
+}
+
+.botao{
+    background-color: green;
+    cursor: pointer;
+    border: none;
+    border-radius: 3px;
+    color: white;
+
+}
+.botao:hover{
+    
+    background-color: greenyellow;
+}
+
+.caixa:hover{
+
+    outline-style: groove;
+}
+

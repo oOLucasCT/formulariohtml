@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: black;
+            color: yellow;
+        }
+
+        .caixa{
+            text-align: center;
+            margin: auto;
+            
+            background-color: rgba(75, 70, 70, 0.068);
+            width: 500px;
+            height: 500px;
+            height: auto ;
+            transition: all 3s;
+        }
+        .caixa:hover{
+            height: 600px;
+            width: 600px;;
+        }
+    </style>
+
+    <link rel="stylesheet" href="index.html" >
+</head>
+<body>
+
+    
+    <div class="caixa">
+    <h1>Empresa Entertainment</h1>
+    <h2 id="nome">Bem-Vindo(a) </h2>
+    <h3>Visualize sua agenda e tarefas: </h3> 
+    <button class="b" onclick="tarefas()" >Tarefas</button>
+    <button class="b" onclick="agenda()">Agendar </button><input type="text" id="agenda" placeholder="digite e clique em agendar">
+    <button class="b" onclick="voltar()">Voltar</button>
+    <h3 id="mensagem"></h3>
+    <ul id="lista"></ul>
+    <div class></div>
+    </div>
+
+    <script>
+        let usuario = localStorage.getItem("usuario");
+        document.getElementById("nome").innerHTML = "Bem Vindo(a) " + usuario;
+
+        function tarefas(){
+            let mensagem = document.getElementById("mensagem").innerHTML= 
+"Tarefas da semana:<br><br>" +
+"Segunda-feira: verificar e-mails, reunião da equipe, corrigir bugs.<br>" +
+"Terça-feira: desenvolver funcionalidades e testar código.<br>" +
+"Quarta-feira: reunião de projeto e resolver problemas.<br>" +
+"Quinta-feira: continuar desenvolvimento e atualizar banco.<br>" +
+"Sexta-feira: revisar tarefas, testes finais e backup.<br>" +
+        "Nenhuma alteração vigente!! ☻";
+        }
+
+        function agenda(){
+            let mensagem = document.getElementById("mensagem").innerHTML="Faça sua agenda para organizar seus afazeres";
+
+            let agenda = document.getElementById("agenda").value;
+
+            let item = "<li>" + agenda + "</li>";
+
+            document.getElementById("lista").innerHTML += item;
+
+            document.getElementById("agenda").value = "";
+        }
+
+        function voltar(){ 
+                window.location.href="index.html";
+        }   
+        
+        
+
+    </script>
+</body>   
+</html>
